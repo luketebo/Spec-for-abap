@@ -54,6 +54,19 @@ forward through it:
 If the facade tools are unavailable (MCP disabled or not connected), tell the
 user and inspect the local files as a fallback.
 
+### Specify cross-system behavior before changing an interface
+
+For changes involving multiple systems or business roles, record the meaning of
+each shared status or term in its source context and map it to the target
+context. Identify the event that proves the business outcome and what earlier
+events do not prove. For example, middleware receipt is not proof of SAP
+accounting posting.
+
+Include confirmed acceptance cases and mark missing mappings or outcomes as
+pending business confirmation. Do not infer an approved result from a local
+default or an ambiguous "success" message. Continue independent work where
+possible and seek clarification before implementing the affected behavior.
+
 ${GUIDE_END}`;
 
 /** The guide file name, relative to the workspace root. */
