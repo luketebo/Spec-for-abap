@@ -42,6 +42,33 @@ Before performing a write:
 
 Never fabricate a transport number. Missing/invalid requests are the #1 cause of failed saves.
 
+## 1a. Cross-system interface specifications
+
+Before implementing or changing an interface, agree on the observable behavior
+at system boundaries. A word such as "success" can refer to different events in
+different systems. Inspired by [Context Map](https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf#page=36)
+in Eric Evans’ DDD Reference, record the source and target meanings explicitly.
+
+For each status or term relevant to the changed behavior, capture its source
+context, observable event, target meaning, outcome it does **not** establish,
+and confirmation status (including the responsible business or system owner
+when clarification is needed).
+
+Fictional accounting interface example:
+
+| Source context | Observable event | Meaning to receiving system | Does not prove | Confirmation |
+| --- | --- | --- | --- | --- |
+| Middleware | Message acknowledged | Message received | Document posted in SAP | Confirmed |
+| SAP accounting | Posting confirmed | Document posted | Downstream processing completed | Confirmed |
+| Lifecycle after rejection | Retry requested | Pending business confirmation | Successful posting | Open |
+
+Derive acceptance cases for the confirmed rows: receipt alone must not be
+reported as posted; receipt then posting confirmation may be reported as posted;
+receipt then rejection must not be reported as posted. Keep the
+open row in the spec with a question for the relevant owner; do not turn it into
+an invented response code or assume a default is approved. Continue unrelated
+work while awaiting clarification. Transport and activation checks still apply.
+
 ## 2. Standard workflow: create → update → activate
 
 The steps below name the **core** tools; each is invoked through a facade — reads via `abap_read`, searches via `abap_search`, and creates/updates/activates via `abap_write` (confirm the exact tool + facade with `abap_tool_search` first). For building or changing an object, follow this order:
