@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.0](https://github.com/luketebo/Spec-for-abap/compare/v0.0.1...v0.1.0) (2026-12-23)
+
+
+### Features
+
+* preserve cross-system meanings in ABAP interface specs ([03c9f2d](https://github.com/luketebo/Spec-for-abap/commit/03c9f2dafa6c36ca120bf5452daffe7453715618))
+
 ## [0.0.3] (2026-08-13)
 
 ### Added
