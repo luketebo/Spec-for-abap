@@ -327,6 +327,7 @@
     "compile": "npm run clean && tsc -p ./",
     "watch": "npm run clean && tsc -watch -p ./",
     "bundle": "npm run clean && esbuild src/extension.ts --bundle --outfile=out/extension.js --minify --format=cjs --platform=node --external:vscode && esbuild src/runtime/abapFacade.ts --bundle --outfile=out/abapFacade.js --minify --format=cjs --platform=node",
+    "test:facade-contract": "npm run bundle && node --test tests/facade-contract.test.cjs",
     "lint": "oxlint",
     "format": "oxfmt --write src/",
     "format:check": "oxfmt --check src/",

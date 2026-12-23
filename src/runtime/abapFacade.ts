@@ -301,7 +301,9 @@ async function runHttpServer(
 		app.once('error', reject);
 		app.listen(port, host, () => {
 			app.removeListener('error', reject);
-			process.stderr.write(`[abap-facade] HTTP listening on http://${host}:${port}/mcp\n`);
+			const address = app.address();
+			const listeningPort = address && typeof address !== 'string' ? address.port : port;
+			process.stderr.write(`[abap-facade] HTTP listening on http://${host}:${listeningPort}/mcp\n`);
 			resolve();
 		});
 	});
