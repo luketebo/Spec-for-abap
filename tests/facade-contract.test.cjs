@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
 const { once } = require('node:events');
+const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { after, before, test } = require('node:test');
 const { Client } = require('@modelcontextprotocol/sdk/client/index.js');
@@ -10,6 +11,11 @@ let facade;
 let client;
 let stderr = '';
 const root = join(__dirname, '..');
+const markdown = readFileSync(join(root, 'docs', 'examples', 'facade-read.md'), 'utf8');
+const blocks = [...markdown.matchAll(/^```json\r?\n([\s\S]*?)^```\r?$/gm)];
+assert.equal(blocks.length, 1, 'Expected exactly one JSON specification in facade-read.md');
+const example = JSON.parse(blocks[0][1]);
+
 
 before(async () => {
 	facade = spawn(process.execPath, [
@@ -65,14 +71,17 @@ test('Copilot-facing consumer sees only the five stable tool entry points', asyn
 	}
 });
 
-test('discover then read preserves consumer arguments and result', async () => {
-	const search = jsonContent(await client.callTool({ name: 'abap_tool_search', arguments: { query: 'GetClass' } }));
-	const found = search.results.find((tool) => tool.name === 'GetClass');
-	assert.equal(found.facade, 'abap_read');
-	assert.deepEqual(found.inputSchema.required, ['class_name']);
-	const args = { class_name: 'ZCL_CONTRACT_EXAMPLE' };
-	const read = jsonContent(await client.callTool({ name: found.facade, arguments: { tool: found.name, arguments: args } }));
-	assert.deepEqual(read, { name: 'GetClass', arguments: args });
+test('documented discover-then-read example matches the HTTP facade contract', async () => {
+	const search = jsonContent(await client.callTool(example.search.request));
+	const found = search.results[0];
+	assert.deepEqual(
+		{ name: found.name, facade: found.facade, requiredArguments: found.inputSchema.required },
+		example.search.expectedFirst,
+	);
+	assert.equal(example.read.request.name, found.facade);
+	assert.equal(example.read.request.arguments.tool, found.name);
+	const read = jsonContent(await client.callTool(example.read.request));
+	assert.deepEqual(read, example.read.expectedMockResult);
 });
 
 test('a write routed through read and a missing core tool are explicit errors', async () => {
@@ -84,8 +93,8 @@ test('a write routed through read and a missing core tool are explicit errors', 
 	assert.match(missing.content[0].text, /Unknown core tool/);
 });
 
-test('core failure remains an error rather than becoming apparent success', async () => {
-	const read = await client.callTool({ name: 'abap_read', arguments: { tool: 'GetClass', arguments: { class_name: 'Z_MISSING' } } });
+test('documented missing-class example remains an explicit error', async () => {
+	const read = await client.callTool(example.missing.request);
 	assert.equal(read.isError, true);
-	assert.equal(read.content[0].text, 'Synthetic class not found');
+	assert.equal(read.content[0].text, example.missing.expectedError);
 });
