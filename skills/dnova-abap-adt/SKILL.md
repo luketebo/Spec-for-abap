@@ -44,6 +44,8 @@ Never fabricate a transport number. Missing/invalid requests are the #1 cause of
 
 ## 1a. Cross-system interface specifications
 
+For a new interface specification, the command **DNova: Open ABAP Interface Spec Template** opens an editable Markdown draft. Keep confirmed acceptance cases and open decisions separate, and refer to the saved spec and stable case IDs in implementation and test evidence.
+
 Before implementing or changing an interface, agree on the observable behavior
 at system boundaries. A word such as "success" can refer to different events in
 different systems. Inspired by [Context Map](https://www.domainlanguage.com/wp-content/uploads/2016/05/DDD_Reference_2015-03.pdf#page=36)

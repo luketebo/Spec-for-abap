@@ -11,6 +11,7 @@
   "dnova-copilot.command.checkAbapAdtMcp": "DNova: Check ABAP ADT MCP Connection",
   "dnova-copilot.command.createAbapAgentGuide": "DNova: Update ABAP Agent Guide",
   "dnova-copilot.command.removeAbapAgentGuide": "DNova: Remove ABAP Agent Guide",
+  "dnova-copilot.command.openAbapInterfaceSpec": "DNova: Open ABAP Interface Spec Template",
   "dnova-copilot.walkthrough.title": "DNova for Copilot Chat",
   "dnova-copilot.walkthrough.description": "Set up DNova GLM-5.2 in Copilot Chat.",
   "dnova-copilot.walkthrough.setApiKey.title": "Set your DNova API key",

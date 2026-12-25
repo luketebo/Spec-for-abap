@@ -99,6 +99,10 @@
       {
         "command": "dnova-copilot.removeAbapAgentGuide",
         "title": "%dnova-copilot.command.removeAbapAgentGuide%"
+      },
+      {
+        "command": "dnova-copilot.openAbapInterfaceSpec",
+        "title": "%dnova-copilot.command.openAbapInterfaceSpec%"
       }
     ],
     "chatSkills": [

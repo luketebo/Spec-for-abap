@@ -3,7 +3,13 @@ import { t } from '../i18n';
 import { logger } from '../logger';
 import { ensureRequestDumpRoot } from '../provider/debug';
 import { createAbapAgentGuide, removeAbapAgentGuide } from './agentGuide';
-import { configureAbapAdtMcp, runStartupCheck, setAbapAdtPassword, showAbapAdtMcpConfig } from './mcp';
+import { openAbapInterfaceSpec } from './interfaceSpec';
+import {
+	configureAbapAdtMcp,
+	runStartupCheck,
+	setAbapAdtPassword,
+	showAbapAdtMcpConfig,
+} from './mcp';
 
 export function registerCommands(context: vscode.ExtensionContext): void {
 	context.subscriptions.push(
@@ -34,6 +40,9 @@ export function registerCommands(context: vscode.ExtensionContext): void {
 		),
 		vscode.commands.registerCommand('dnova-copilot.removeAbapAgentGuide', () =>
 			removeAbapAgentGuide(),
+		),
+		vscode.commands.registerCommand('dnova-copilot.openAbapInterfaceSpec', () =>
+			openAbapInterfaceSpec(),
 		),
 	);
 }
