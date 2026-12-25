@@ -121,6 +121,7 @@ Useful commands:
 - **DNova: Configure ABAP ADT MCP** — write the server into a global/workspace `mcp.json`
 - **DNova: Set ABAP ADT MCP Password** — store the SAP password in the OS keychain
 - **DNova: Update ABAP Agent Guide** / **DNova: Remove ABAP Agent Guide** — write or remove the `AGENTS.md` guide that tells Copilot to prefer these ABAP tools (auto-created in ABAP workspaces)
+- **DNova: Open ABAP Interface Spec Template** — open an unsaved Markdown draft to review business intent, confirmed acceptance cases, open decisions and test evidence with the consultant and tester. Save it yourself; no SAP connection is required.
 
 > The extension regenerates the `.env` automatically when you change the settings — no reload needed for most changes.
 

@@ -121,6 +121,7 @@ DNova GLM-5.2 是纯文本模型。当你把截图拖入聊天时，扩展会先
 - **DNova: 配置 ABAP ADT MCP** —— 把服务器写入全局 / 工作区 `mcp.json`
 - **DNova: 设置 ABAP ADT MCP 密码** —— 把 SAP 密码存进操作系统钥匙串
 - **DNova: 更新 ABAP Agent 指引** / **DNova: 移除 ABAP Agent 指引** —— 写入或移除 `AGENTS.md` 指引，让 Copilot 优先使用这套 ABAP 工具（在 ABAP 工作区自动创建）
+- **DNova: 打开 ABAP 接口规格模板** —— 打开未保存的 Markdown 草稿，与顾问及测试共同评审业务意图、已确认验收场景、待确认事项与测试证据。自行保存，无需 SAP 连接。
 
 > 扩展会在你修改设置时自动重新生成 `.env`——大多数改动无需重载窗口。
 
