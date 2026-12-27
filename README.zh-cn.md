@@ -62,6 +62,8 @@ Copilot 只会收到**固定 5 个门面（facade）工具**——`abap_tool_sea
 
 例如：先搜索 `GetClass`，然后调用 `abap_read`，传入 `tool: "GetClass"` 以及搜索结果中的 `arguments`。这样底层完整工具仍然可用，而 Copilot 无需管理数百个单独的工具。
 
+**无需 SAP 密钥即可尝试：** [可执行的读取类示例](docs/examples/facade-read.md) 展示搜索、调用和模拟响应，并由 HTTP 契约测试验证，无需真实 SAP 或 Copilot 会话。
+
 facade 以本地 Streamable HTTP 服务运行，可按需设置 `dnova-copilot.mcp.abapAdt.httpHost` 与 `httpPort`。关闭 `dnova-copilot.mcp.abapAdt.httpEnabled` 后 MCP 会完全停止，不会回退到 stdio 模式。
 
 <p align="center">

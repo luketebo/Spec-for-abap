@@ -62,6 +62,8 @@ Copilot only ever receives the **fixed 5-tool facade** — `abap_tool_search`, `
 
 For example, search for `GetClass`, then call `abap_read` with `tool: "GetClass"` and the argument object from the search result. The complete underlying tool catalog remains available without making Copilot manage hundreds of individual tools.
 
+**Try it without SAP credentials:** the [executable read-class example](docs/examples/facade-read.md) shows the discovery, call and mock response checked by the HTTP contract test. No real SAP or Copilot session is needed.
+
 The facade runs as a local Streamable HTTP service. Configure `dnova-copilot.mcp.abapAdt.httpHost` and `httpPort` as needed. Disabling `dnova-copilot.mcp.abapAdt.httpEnabled` stops MCP completely; it does not return to stdio mode.
 
 <p align="center">
