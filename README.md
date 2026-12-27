@@ -31,6 +31,8 @@ The workbench reads and writes Change records in `.spec-for-abap/document-space/
 
 Source scans preserve the diff and before/after snapshots. Rescanning the same active source Change uses its last snapshot as the baseline. Later scans with changes create linked incremental Changes. Include specifications and acceptance evidence in version control when the team needs a shared record.
 
+For interface handoffs, use the [review template and executable example](docs/examples/interface-spec.md). Keep receipt, posting and unconfirmed retry decisions distinct.
+
 ## Development
 
 Run `npm ci`, `npm test`, `npm run lint`, and `npm run package`. Packaging produces `dist/spec-for-abap.vsix`.

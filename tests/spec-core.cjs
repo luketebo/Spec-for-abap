@@ -22,7 +22,7 @@ test('CLI creates a compatible Change and core tracks FS, draft and approval ver
   const task = cli('export', changeDir);
   assert.equal(task.kind, 'fs-analysis');
   assert.equal(task.output, 'spec-draft');
-  assert.equal(task.instructionVersion, 2);
+  assert.equal(task.instructionVersion, 3);
   const result = {
     ...task.resultTemplate,
     rules: [{ id: 'R-001', sourceQuote: quote, condition: '超额', expected: '禁止保存', acceptance: '订单未保存' }],

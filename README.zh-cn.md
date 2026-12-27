@@ -47,6 +47,8 @@
 - 停止生成和更新 `change.yaml`，统一以 `change.json` 保存 Change 元数据。
 - 验收改为填写明确的通过结果和证据引用，再由人工确认。现有 FS、TS、澄清、任务和追踪文档仍可使用。
 
+接口需求交接可使用[评审模板与可执行示例](docs/examples/interface-spec.md)，明确区分接收、过账与尚未确认的重试决策。
+
 ## 开发
 
 运行 `npm ci`、`npm test`、`npm run lint` 和 `npm run package`。安装包生成在 `dist/spec-for-abap.vsix`。

@@ -76,8 +76,15 @@ export function analysisTemplate(change: AbapChange): string {
 		'## Functional Requirements\n\n' +
 		'- FR-001: \n\n' +
 		'## Inputs and Outputs\n\n' +
+		'## Cross-system terminology and evidence\n\n' +
+		'| Source context | Observable event | Target meaning | What it does not prove | Source / confirmation |\n' +
+		'| --- | --- | --- | --- | --- |\n\n' +
 		'## Business Rules\n\n' +
 		'## Exception Scenarios\n\n' +
+		'## Confirmed acceptance scenarios\n\n' +
+		'| Case ID | Given | When | Then / must not happen | Confirmed by / source | Test evidence |\n' +
+		'| --- | --- | --- | --- | --- | --- |\n\n' +
+		'Unresolved decisions belong in clarification.md, not in expected outcomes.\n\n' +
 		'## Affected Module\n\n' +
 		`## Review notes\n\nRecord findings from the original functional specification.\n`
 	);

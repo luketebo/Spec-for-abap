@@ -244,11 +244,12 @@ async function updateFsAnalysis(
 		'',
 		analysisEnd,
 	];
-	const section = lines.join('\n');
+	const eol = content.match(/\r\n|\n/)?.[0] ?? '\n';
+	const section = lines.join(eol);
 	const firstLineEnd = content.indexOf('\n') + 1;
 	const next =
 		start === -1
-			? content.slice(0, firstLineEnd) + '\n' + section + '\n' + content.slice(firstLineEnd)
+			? content.slice(0, firstLineEnd) + eol + section + eol + content.slice(firstLineEnd)
 			: content.slice(0, start) + section + content.slice(end + analysisEnd.length);
 	if (next === content) return;
 	const temp = path.join(changeDir, `.fs-analysis-${randomUUID()}.tmp`);
