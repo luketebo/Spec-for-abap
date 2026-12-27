@@ -149,8 +149,7 @@ const zh: Translations = {
 		'实验性稳定工具列表设置已尝试 {0} 轮，仍无法得到稳定的已启用工具列表。请关闭该实验性设置，或先用 VS Code 的 Configure Tools 关闭不常用的工具。',
 	'notice.visionProxyMissing': '⚠️ 视觉代理不可用，DNova 无法看到图片。[配置视觉代理]({0})',
 	'notice.visionProxyFailure': '**⚠️ {0}**\\\n\\\n**{1} · {2}**',
-	'notice.toolDrift':
-		'⚠️ 工具列表不稳定，缓存命中率可能下降。',
+	'notice.toolDrift': '⚠️ 工具列表不稳定，缓存命中率可能下降。',
 
 	// Errors
 	'error.http.400': '[{0}] 请求体格式错误。请根据错误信息提示修改请求体。',
@@ -207,9 +206,9 @@ const zh: Translations = {
 	'mcp.startup.missing.password': '密码（未注入）',
 
 	// ABAP Agent guide
-	'agentGuide.created':
-		'已在工作区创建 ABAP Agent 指引（{0}），agent 将优先使用 dnova-abap-mcp。',
+	'agentGuide.created': '已在工作区创建 ABAP Agent 指引（{0}），agent 将优先使用 dnova-abap-mcp。',
 	'agentGuide.updated': '已更新 ABAP Agent 指引（{0}）。',
+	'agentGuide.unchanged': 'ABAP Agent 指引已是最新（{0}）。',
 	'agentGuide.removed': '已移除 ABAP Agent 指引。',
 	'agentGuide.notFound': '未找到 ABAP Agent 指引块。',
 	'agentGuide.notAbap': '当前工作区未检测到 ABAP 文件，未生成指引。',
@@ -224,8 +223,7 @@ const en: Translations = {
 
 	// API Key
 	'auth.apiKeyRequiredDetail': 'Please run DNova: Set API Key to configure.',
-	'auth.prompt':
-		'Enter your DNova API key.',
+	'auth.prompt': 'Enter your DNova API key.',
 	'auth.placeholder': 'ak-... or provider token',
 	'auth.emptyValidation': 'API key cannot be empty',
 	'auth.saved': 'DNova API key saved.',
@@ -377,8 +375,7 @@ const en: Translations = {
 	'notice.visionProxyMissing':
 		'⚠️ Vision Proxy is unavailable. DNova cannot see images. [Configure Vision Proxy]({0})',
 	'notice.visionProxyFailure': '**⚠️ {0}**\\\n\\\n**{1} · {2}**',
-	'notice.toolDrift':
-		'⚠️ Tool list is unstable; cache hit rate may drop.',
+	'notice.toolDrift': '⚠️ Tool list is unstable; cache hit rate may drop.',
 
 	// Errors
 	'error.http.400':
@@ -436,7 +433,8 @@ const en: Translations = {
 	'mcp.startup.failed': '❌ ABAP ADT MCP could not connect to SAP: {0}',
 	'mcp.startup.notConfigured': '⚠️ ABAP ADT MCP is ready but not fully configured — missing: {0}',
 	'mcp.startup.httpFailed': '❌ ABAP ADT MCP HTTP service is unavailable: {0}',
-	'mcp.startup.httpDisabled': '⚠️ ABAP ADT MCP HTTP service is disabled; MCP is currently unavailable.',
+	'mcp.startup.httpDisabled':
+		'⚠️ ABAP ADT MCP HTTP service is disabled; MCP is currently unavailable.',
 	'mcp.startup.openConfig': 'View Config',
 	'mcp.startup.retry': 'Retry',
 	'mcp.startup.dismiss': 'Dismiss',
@@ -449,6 +447,7 @@ const en: Translations = {
 	'agentGuide.created':
 		'Created the ABAP Agent guide ({0}). Agents will now prefer the dnova-abap-mcp MCP server for ABAP tasks.',
 	'agentGuide.updated': 'Updated the ABAP Agent guide ({0}).',
+	'agentGuide.unchanged': 'The ABAP Agent guide is already up to date ({0}).',
 	'agentGuide.removed': 'Removed the ABAP Agent guide.',
 	'agentGuide.notFound': 'No ABAP Agent guide block was found.',
 	'agentGuide.notAbap': 'No ABAP files detected in this workspace; guide not created.',
