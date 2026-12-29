@@ -14,6 +14,8 @@ export async function readAcceptanceRules(changeDir: string, change: AbapChange)
 type AcceptanceRules = NonNullable<Awaited<ReturnType<typeof readAcceptanceRules>>>;
 const heading = (id: string, version: string) =>
 	'### Rule ' + JSON.stringify(id) + ' · ' + version.slice(0, 12);
+const expectedAcceptance = (rule: AcceptanceRules['rules'][number]) =>
+	rule.acceptance.replace(/\s+/g, ' ').trim();
 
 export function prepareRuleAcceptance(content: string, { version, rules }: AcceptanceRules) {
 	const versionLine = '- Spec version: ' + version;
@@ -23,7 +25,7 @@ export function prepareRuleAcceptance(content: string, { version, rules }: Accep
 	const sections = missing.map((rule) =>
 		[
 			heading(rule.id, version),
-			'- Expected: ' + rule.acceptance.replace(/\s+/g, ' '),
+			'- Expected: ' + expectedAcceptance(rule),
 			'- Actual: ',
 			'- Result: pending',
 			'- Evidence reference: ',
@@ -51,10 +53,13 @@ export function pendingAcceptanceRules(
 				section
 					.filter((line) => line.startsWith('- ' + label + ':'))
 					.map((line) => line.slice(label.length + 3).trim());
+			const expected = fields('Expected');
 			const result = fields('Result');
 			const actual = fields('Actual');
 			const evidence = fields('Evidence reference');
 			return (
+				expected.length !== 1 ||
+				expected[0] !== expectedAcceptance(rule) ||
 				result.length !== 1 ||
 				result[0] !== 'passed' ||
 				actual.length !== 1 ||

@@ -653,7 +653,7 @@ export async function markAbapChangeVerified(): Promise<void> {
 	const pending = rules ? pendingAcceptanceRules(validationContent, rules) : [];
 	if (pending.length) {
 		void vscode.window.showWarningMessage(
-			`请在 validation.md 补齐规则 ${pending.join('、')} 的实际结果、通过状态和证据引用。`,
+			`请在 validation.md 核对规则 ${pending.join('、')} 的 Expected 与批准的 Spec 一致，并填写实际结果、通过状态和证据引用。`,
 		);
 		return;
 	}

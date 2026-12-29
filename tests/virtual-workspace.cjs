@@ -266,11 +266,24 @@ test('ADT virtual workspaces import local FS files and retain a local Change dir
     assert.match(checklist, /Result: pending/);
     await documents.markAbapChangeVerified();
     assert.equal((await documents.getActiveChange(localRoot)).change.status, 'verifying');
-    await fs.writeFile(validation, checklist
+    const passedChecklist = checklist
       .replace('- Actual: ', '- Actual: 负数付款被拒绝')
       .replace('- Result: pending', '- Result: passed')
-      .replace(/^- Evidence reference: $/m, '- Evidence reference: tests/payment-negative'));
+      .replace(/^- Evidence reference: $/m, '- Evidence reference: tests/payment-negative');
     vscode.window.showQuickPick = async (choices) => choices[0];
+    // A reviewer cannot silently change or remove the approved acceptance baseline.
+    for (const changedChecklist of [
+      passedChecklist.replace('- Expected: 负数付款无法入账', '- Expected: 负数付款可以入账'),
+      passedChecklist.replace('- Expected: 负数付款无法入账', ''),
+      passedChecklist.replace('- Expected: 负数付款无法入账', '- Expected: 负数付款无法入账\n- Expected: 负数付款可以入账'),
+    ]) {
+      await fs.writeFile(validation, changedChecklist);
+      const blocked = await state.buildWorkbenchState();
+      assert.ok(blocked.blockers.some(blocker => blocker.includes('R-001')));
+      await documents.markAbapChangeVerified();
+      assert.equal((await documents.getActiveChange(localRoot)).change.status, 'verifying');
+    }
+    await fs.writeFile(validation, passedChecklist.replace(/\r?\n/g, '\r\n'));
     await documents.markAbapChangeVerified();
     assert.equal((await documents.getActiveChange(localRoot)).change.status, 'verified');
 
