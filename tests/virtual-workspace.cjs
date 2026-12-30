@@ -284,6 +284,43 @@ test('ADT virtual workspaces import local FS files and retain a local Change dir
       assert.equal((await documents.getActiveChange(localRoot)).change.status, 'verifying');
     }
     await fs.writeFile(validation, passedChecklist.replace(/\r?\n/g, '\r\n'));
+    // The acceptance dialog must confirm the same evidence and Change that it originally reviewed.
+    const reviewedEvidence = await fs.readFile(validation, 'utf8');
+    vscode.window.showQuickPick = async (choices) => {
+      await fs.writeFile(validation, reviewedEvidence.replace('- Result: passed', '- Result: pending'));
+      return choices[0];
+    };
+    await documents.markAbapChangeVerified();
+    assert.equal((await documents.getActiveChange(localRoot)).change.status, 'verifying');
+    assert.match(warnings.at(-1), /验收.*变化/);
+    await fs.writeFile(validation, reviewedEvidence);
+    const reviewedMetadata = JSON.parse(await fs.readFile(activeMetadata, 'utf8'));
+    vscode.window.showQuickPick = async (choices) => {
+      await fs.writeFile(activeMetadata, JSON.stringify({ ...reviewedMetadata, status: 'implementing' }));
+      return choices[0];
+    };
+    await documents.markAbapChangeVerified();
+    assert.equal((await documents.getActiveChange(localRoot)).change.status, 'implementing');
+    await fs.writeFile(activeMetadata, JSON.stringify(reviewedMetadata));
+    vscode.window.showQuickPick = async (choices) => {
+      await documents.setActiveChange(localRoot, manual.change.changeId, manual.changeDir);
+      return choices[0];
+    };
+    await documents.markAbapChangeVerified();
+    assert.equal((await documents.getActiveChange(localRoot)).change.changeId, manual.change.changeId);
+    assert.equal(JSON.parse(await fs.readFile(activeMetadata, 'utf8')).status, 'verifying');
+    await documents.setActiveChange(localRoot, active.change.changeId, active.changeDir);
+    vscode.window.showQuickPick = async (choices) => {
+      vscode.workspace.textDocuments = [{ isDirty: true, uri: file(validation) }];
+      return choices[0];
+    };
+    await documents.markAbapChangeVerified();
+    assert.equal((await documents.getActiveChange(localRoot)).change.status, 'verifying');
+    vscode.window.showQuickPick = async () => assert.fail('Unsaved evidence must not open the confirmation');
+    await documents.markAbapChangeVerified();
+    assert.equal((await documents.getActiveChange(localRoot)).change.status, 'verifying');
+    vscode.workspace.textDocuments = [];
+    vscode.window.showQuickPick = async (choices) => choices[0];
     await documents.markAbapChangeVerified();
     assert.equal((await documents.getActiveChange(localRoot)).change.status, 'verified');
 

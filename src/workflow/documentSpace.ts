@@ -642,9 +642,18 @@ export async function markAbapChangeVerified(): Promise<void> {
 		void vscode.window.showWarningMessage('当前 Change 尚未处于验证阶段。');
 		return;
 	}
+	const validationPath = path.join(active.changeDir, 'validation.md');
+	const hasUnsavedEvidence = () =>
+		vscode.workspace.textDocuments.some(
+			(document) => document.isDirty && document.uri.fsPath === validationPath,
+		);
+	if (hasUnsavedEvidence()) {
+		void vscode.window.showWarningMessage('请先保存 validation.md，再确认业务验收。');
+		return;
+	}
 	let validationContent = '';
 	try {
-		validationContent = await fs.readFile(path.join(active.changeDir, 'validation.md'), 'utf8');
+		validationContent = await fs.readFile(validationPath, 'utf8');
 	} catch {
 		void vscode.window.showWarningMessage('找不到 validation.md，不能完成验证。');
 		return;
@@ -667,13 +676,30 @@ export async function markAbapChangeVerified(): Promise<void> {
 		placeHolder: '请确认 validation.md 已记录真实运行、激活和业务验收证据',
 	});
 	if (confirmation !== '确认运行时验收通过') return;
+
+	// Bind the confirmation to the saved evidence and Change observed before the dialog.
+	const latestEvidence = await fs.readFile(validationPath, 'utf8').catch(() => undefined);
+	const latest = await getActiveChange(root);
+	if (
+		workspaceRoot() !== root ||
+		!latest ||
+		latest.changeDir !== active.changeDir ||
+		JSON.stringify(latest.change) !== JSON.stringify(active.change) ||
+		latestEvidence !== validationContent ||
+		hasUnsavedEvidence()
+	) {
+		void vscode.window.showWarningMessage(
+			'验收依据或活动 Change 已变化，请保存并重新确认业务验收。',
+		);
+		return;
+	}
 	const change = {
-		...active.change,
+		...latest.change,
 		status: 'verified' as const,
 		validationLevel: 'business-accepted' as const,
 		updatedAt: new Date().toISOString(),
 	};
-	await updateChangeMetadata(active, change);
+	await updateChangeMetadata(latest, change);
 	void vscode.window.showInformationMessage(`${change.changeId} 已完成业务验收并标记为 verified。`);
 }
 
