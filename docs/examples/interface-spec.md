@@ -4,7 +4,7 @@ This fictional accounting interface is for local review and tests only, not a li
 
 ## Review template / 评审模板
 
-Copy these fields into an FS or review them in a new Change's `fs-analysis.md`. Leave unknown outcomes in `clarification.md`; never treat an empty field as approval.
+Copy these fields into an FS or review them in a new Change's `fs-analysis.md`. Leave unknown outcomes in `clarification.md`; never treat an empty field as approval. For each rule, preserve its explicitly stated business reason as an exact `rationaleQuote` from the FS or confirmed answers, if available. Do not invent a reason. / 若有明确业务理由，按规则保留 FS 或确认答案的原文引用；不要猜测。
 
 - Business outcome / 业务目标:
 - Source requirement or decision reference / 原始需求或决策来源:
@@ -30,11 +30,12 @@ The single JSON fixture below drives the real CLI and core review contract via `
 
 ```json
 {
-  "sourceText": "Middleware receipt acknowledges delivery only; it is not proof of SAP posting.\nOnly the committed SAP accounting document proves posting success.\nThe retry policy after a timeout is not specified.",
+  "sourceText": "Middleware receipt acknowledges delivery only; it is not proof of SAP posting.\nThe business reason is to avoid presenting unposted payments as posted.\nOnly the committed SAP accounting document proves posting success.\nThe retry policy after a timeout is not specified.",
   "rules": [
     {
       "id": "R-001",
       "sourceQuote": "Middleware receipt acknowledges delivery only; it is not proof of SAP posting.",
+      "rationaleQuote": "The business reason is to avoid presenting unposted payments as posted.",
       "condition": "Middleware receipt is returned",
       "expected": "Record delivery only; do not mark posting successful",
       "acceptance": "Receipt exists but posting status stays unconfirmed"
@@ -48,10 +49,11 @@ The single JSON fixture below drives the real CLI and core review contract via `
     }
   ],
   "question": "What should happen after a timeout?",
-  "answer": "After a timeout, do not replay automatically; reconcile the document reference first.",
+  "answer": "After a timeout, do not replay automatically; reconcile the document reference first. The goal is to avoid duplicate accounting postings.",
   "revisedRule": {
     "id": "R-003",
     "sourceQuote": "After a timeout, do not replay automatically; reconcile the document reference first.",
+    "rationaleQuote": "The goal is to avoid duplicate accounting postings.",
     "condition": "A timeout occurs",
     "expected": "Reconcile before any retry",
     "acceptance": "No automatic replay is triggered"

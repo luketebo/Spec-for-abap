@@ -91,18 +91,23 @@ test('ADT virtual workspaces import local FS files and retain a local Change dir
     assert.equal(opened.length, 2);
     assert.equal((await state.buildWorkbenchState()).active.changeId, 'CHG-01');
     assert.deepEqual(warnings, []);
-    const { exportSpecTask, importSpecDraft, approveSpec } = require('../out/core/spec.js');
+    const { exportSpecTask, importSpecDraft, approveSpec, readSpecDraft } = require('../out/core/spec.js');
     const transcription = '付款金额小于零时，系统阻止入账。';
     await assert.rejects(exportSpecTask(active.changeDir), /extracted UTF-8 text/);
     const confirmedAnswer = '业务顾问已确认：仅公司代码 1000 执行校验。';
-    await fs.appendFile(path.join(active.changeDir, 'clarification.md'), '\n- ' + confirmedAnswer + '\n');
+    const confirmedReason = '业务理由：防止金额 < 0 的付款误入账 & 财务对账差异。';
+    await fs.appendFile(path.join(active.changeDir, 'clarification.md'), '\n- ' + confirmedAnswer + '\n- ' + confirmedReason + '\n');
     const task = await exportSpecTask(active.changeDir, transcription);
     const result = {
       ...task.resultTemplate,
-      rules: [{ id: 'R-001', sourceQuote: transcription, condition: '金额小于零', expected: '阻止入账', acceptance: '负数付款无法入账' }],
+      rules: [{ id: 'R-001', sourceQuote: transcription, rationaleQuote: confirmedReason, condition: '金额小于零', expected: '阻止入账', acceptance: '负数付款无法入账' }],
     };
     await assert.rejects(importSpecDraft(active.changeDir, result, '其他文本'), /FS text or confirmed answers/);
-    const { version } = await importSpecDraft(active.changeDir, result, transcription);
+    const { version, file: draftFile } = await importSpecDraft(active.changeDir, result, transcription);
+    const { renderSpecPreview } = require('../out/workflow/abapWorkbench/specPreview.js');
+    const preview = renderSpecPreview(await readSpecDraft(draftFile), 'test-nonce');
+    assert.match(preview, /业务理由原文/);
+    assert.ok(preview.includes('防止金额 &lt; 0 的付款误入账 &amp; 财务对账差异。'));
     const pending = await state.buildWorkbenchState();
     assert.equal(pending.documents.find(document => document.key === version).badge, '草稿');
     assert.ok(pending.aiActions.some(action => action.id === 'approveSpec'));
@@ -155,6 +160,7 @@ test('ADT virtual workspaces import local FS files and retain a local Change dir
       assert.equal(task.kind, 'ts-analysis');
       assert.equal(task.input.specVersion, version);
       assert.equal(task.input.rules[0].id, 'R-001');
+      assert.equal(task.input.rules[0].rationaleQuote, confirmedReason);
       assert.ok(task.input.confirmedAnswers.includes(confirmedAnswer));
       assert.ok(!task.input.confirmedAnswers.includes(updatedAnswer));
       assert.ok(task.instructions.some(line => line.includes('Do not repeat resolved FS questions')));

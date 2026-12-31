@@ -22,7 +22,7 @@ test('CLI creates a compatible Change and core tracks FS, draft and approval ver
   const task = cli('export', changeDir);
   assert.equal(task.kind, 'fs-analysis');
   assert.equal(task.output, 'spec-draft');
-  assert.equal(task.instructionVersion, 3);
+  assert.equal(task.instructionVersion, 4);
   const result = {
     ...task.resultTemplate,
     rules: [{ id: 'R-001', sourceQuote: quote, condition: '超额', expected: '禁止保存', acceptance: '订单未保存' }],
@@ -39,6 +39,7 @@ test('CLI creates a compatible Change and core tracks FS, draft and approval ver
   assert.deepEqual(await listSpecDocuments(changeDir), []);
   const { status, draft } = await runFsAnalysis(changeDir, async () => ({ status: 'completed', result }));
   assert.equal(status, 'completed');
+  assert.deepEqual((await readSpecDraft(draft.file)).draft.rules, result.rules);
   const analysisFile = path.join(changeDir, 'fs-analysis.md');
   const analysis = await fs.readFile(analysisFile, 'utf8');
   assert.match(analysis, /## 最新 AI 分析/);

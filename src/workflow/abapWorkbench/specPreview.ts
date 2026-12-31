@@ -23,6 +23,7 @@ export function renderSpecPreview(
 		<dt>预期行为</dt><dd>${escape(rule.expected)}</dd>
 		<dt>验收场景</dt><dd>${escape(rule.acceptance)}</dd>
 		<dt>原文引用</dt><dd><blockquote>${escape(rule.sourceQuote)}</blockquote></dd>
+		<dt>业务理由原文</dt><dd>${rule.rationaleQuote ? `<blockquote>${escape(rule.rationaleQuote)}</blockquote>` : '本版未记录'}</dd>
 		</dl></li>`,
 		)
 		.join('');
