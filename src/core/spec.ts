@@ -14,6 +14,7 @@ interface Source {
 export interface Rule {
 	id: string;
 	sourceQuote: string;
+	rationaleQuote?: string;
 	condition: string;
 	expected: string;
 	acceptance: string;
@@ -116,6 +117,7 @@ export async function exportSpecTask(changeDir: string, transcription?: string) 
 				{
 					id: 'R-001',
 					sourceQuote: '<exact quotation>',
+					rationaleQuote: '<exact business reason quotation, omit if unknown>',
 					condition: '<trigger or condition>',
 					expected: '<expected behavior>',
 					acceptance: '<test scenario>',
@@ -162,7 +164,7 @@ function parseDraft(input: unknown): Draft {
 		throw new Error('Expected a version 1 spec result with rules and openQuestions arrays.');
 	}
 	const ids = new Set<string>();
-	const rules = result.rules.map((item: unknown) => {
+	const rules = result.rules.map((item: unknown): Rule => {
 		const rule = record(item);
 		const id = required(rule.id, 'rule ID');
 		if (ids.has(id)) throw new Error(`Duplicate rule ID: ${id}`);
@@ -173,6 +175,9 @@ function parseDraft(input: unknown): Draft {
 			condition: required(rule.condition, 'condition'),
 			expected: required(rule.expected, 'expected behavior'),
 			acceptance: required(rule.acceptance, 'acceptance scenario'),
+			...(rule.rationaleQuote === undefined
+				? {}
+				: { rationaleQuote: required(rule.rationaleQuote, 'rationale quote') }),
 		};
 	});
 	return {
@@ -233,6 +238,7 @@ async function updateFsAnalysis(
 			`- 触发条件：${inline(rule.condition)}`,
 			`- 预期行为：${inline(rule.expected)}`,
 			`- 原文引用：${inline(rule.sourceQuote)}`,
+			`- 业务理由原文：${rule.rationaleQuote ? inline(rule.rationaleQuote) : '本版未记录'}`,
 			`- 验收场景：${inline(rule.acceptance)}`,
 			'',
 		]),
@@ -294,6 +300,12 @@ export async function importSpecDraft(
 			!task.confirmedAnswers.includes(rule.sourceQuote)
 		)
 			throw new Error(`Source quote not found for ${rule.id}.`);
+		if (
+			rule.rationaleQuote &&
+			!task.sourceText.includes(rule.rationaleQuote) &&
+			!task.confirmedAnswers.includes(rule.rationaleQuote)
+		)
+			throw new Error(`Rationale quote not found for ${rule.id}.`);
 	}
 	const contents = json({
 		source: task.source,
